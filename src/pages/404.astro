@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+
+const homeHref = import.meta.env.BASE_URL;
+---
+
+<Base>
+  <main class="not-found">
+    <div class="not-found-inner">
+      <p class="code">404</p>
+      <h1>Page not found</h1>
+      <p class="lead">
+        The page you asked for does not exist. It may have moved, or the link
+        may be wrong.
+      </p>
+      <a class="home-link" href={homeHref}>
+        Back to the home page
+      </a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .not-found {
+    border-top: 1px solid var(--rule);
+  }
+
+  .not-found-inner {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: clamp(3.5rem, 7vw, 6rem) 1.5rem;
+  }
+
+  .code {
+    margin: 0;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0.75rem 0 0;
+    color: var(--ink);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+
+  .lead {
+    max-width: 48rem;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .home-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--ink);
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+  }
+
+  .home-link:hover {
+    color: var(--signal);
+  }
+</style>
